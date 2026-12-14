@@ -104,7 +104,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .vi{position:relative;padding:10px 0}
 .vi:before{content:'';position:absolute;left:-23px;top:15px;width:12px;height:12px;border-radius:50%;background:#e5e8eb}
 .vi.next:before{background:#4c7cf0;box-shadow:0 0 0 4px #dfe8fd}
-.vi.done:before{background:#191f28}
+.vi.done:before{background:#191f28}.vi.done{text-align:left;padding:10px 0}
 .vi .d{font-size:12.5px;color:#8b95a1}.vi .q{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px}
 .calc{margin:8px 20px;background:#f7f9ff;border-radius:16px;padding:16px}
 .calc label{font-size:13px;color:#6b7684;display:flex;justify-content:space-between}
@@ -616,7 +616,7 @@ const toast = (t, d) => { S.toast = [t, d]; render(); setTimeout(() => { S.toast
 const nav = () => `<nav class="nav">${[['menu', '메뉴'], ['home', '홈'], ['heart', '관심'], ['chart', '현재가'], ['swap', '주문'], ['idx', '지수']].map(([k, l]) => `<button data-go="${k === 'menu' ? 'menu' : k === 'home' ? 'home' : ''}">${IC[k]}${l}</button>`).join('')}</nav>`;
 const menuBar = () => `<nav class="nav">${[['닫기', '#fff;border:1.8px solid #333'], ['계좌개설', '#1fa971'], ['자녀계좌', '#f4b183'], ['인증', '#4c7cf0'], ['고객지원', '#f0616d'], ['로그아웃', '#9aa3b2']].map(([l, c], i) => `<button ${i === 0 ? 'data-back' : ''}><i style="display:block;width:22px;height:22px;border-radius:6px;background:${c}"></i>${l}</button>`).join('')}</nav>`;
 const HM_OFF = ['company', 'reward', 'cur-reward', 'menu', 'home', 'gate', 'cur-menu'];
-const hmBtn = () => { const wp = !(HM_OFF.includes(S.scr) || (S.scr === 'wp' && S.wt === 'home')); const mh = S.scr !== 'home'; const W = wp ? `<button class="hm" data-wp aria-label="워크플레이스 홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#191f28" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5v-4h3v4"/></svg><small>워크플레이스</small></button>` : ''; const M = mh ? `<button class="hm mh${wp ? ' two' : ''}" data-mh aria-label="MTS 홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#191f28" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><small>홈</small></button>` : ''; return M + W; }; const hd = t => `<div class="hd"><button class="bk" data-back aria-label="뒤로">←</button>${t}${hmBtn()}</div>`;
+const hmBtn = () => { const wp = !(HM_OFF.includes(S.scr) || (S.scr === 'wp' && S.wt === 'home')); const mh = false; const W = wp ? `<button class="hm" data-wp aria-label="워크플레이스 홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#191f28" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10.5 20.5v-4h3v4"/></svg><small>라운지</small></button>` : ''; const M = mh ? `<button class="hm mh${wp ? ' two' : ''}" data-mh aria-label="MTS 홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="#191f28" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><small>MTS 홈</small></button>` : ''; return W; }; const hd = t => `<div class="hd"><button class="bk" data-back aria-label="뒤로">←</button>${t}${hmBtn()}</div>`;
 const sb = () => `<div class="sb"><span class="t">09:16</span><span>5G ▮</span></div>`;
 function screen() {
   const s = S.scr;
@@ -1017,7 +1017,7 @@ function todos() {
   if (locked('dc1')) add('dc1', w.db ? '퇴직연금 DB' : '퇴직연금', 'bank', w.db ? '내 퇴직금, DC로 직접 굴리면 얼마나 달라질까요?' : '한투 DC로 옮기면 주식보상 옆에서 퇴직연금까지 관리돼요', w.db ? 'DB형 · OO전자 한투 DC 도입회사' : '한투 DC 미가입 · OO전자 한투 DC 사업자', 'data-go="unlock-dc1"', 1);
   else add('dc1', '퇴직연금 DC', 'bank', '퇴직연금 디폴트옵션 설정이 아직 되지 않았어요', 'DC 가입 · 디폴트옵션 미지정', 'data-go="dcacct"');
   if (locked('grp')) add('grp', '단체연금', 'people', '내가 2만원 넣으면 회사가 3만원 더해줘요', 'OO전자 단체연금 미가입', 'data-go="unlock-grp"', 1);
-  else add('grp', '단체연금', 'people', '이번 달 회사 지원금 3만원이 들어왔어요', '회사 60 : 본인 40 · 매월 25일 납입', 'data-go="grpacct"');
+
   if (locked('ltr')) add('ltr', '장기근속포상', 'award', '다음 포상(10년 근속 · 2027.01)을 받을 한투 계좌를 만들어 두세요', '포상금 입금 계좌 없음', 'data-go="unlock-ltr"', 1);
   add('rsu', '개인연금', 'award', '연금 계좌 채우고 세액공제와 노후 모두 챙기세요', '올해 연금계좌 세액공제 한도 남음', 'data-wt="offer"');
   return L;
